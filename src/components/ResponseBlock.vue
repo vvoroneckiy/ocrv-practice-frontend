@@ -52,7 +52,8 @@ const chartOptions = computed(() => {
     <template v-else-if="block.type === 'text'">
       <div class="font-semibold text-base">{{ block.data.title }}</div>
       <div class="text-sm text-color-secondary mt-1">{{ block.data.content }}</div>
-      <Chip v-if="block.data.source" :label="block.data.source" class="mt-2" />
+      <a v-if="block.data.source && block.data.url" :href="block.data.url" target="_blank" rel="noopener noreferrer" class="no-underline"><Chip :label="block.data.source" class="mt-2" /></a>
+      <Chip v-else-if="block.data.source" :label="block.data.source" class="mt-2" />
     </template>
 
     <template v-else-if="block.type === 'chart'">

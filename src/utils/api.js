@@ -9,7 +9,19 @@ export async function checkStatus() {
 export async function fetchNews() {
   const res = await fetch(`${BASE_URL}/api/v1/news`)
   if (!res.ok) throw new Error('Failed to fetch news')
-  return res.json()
+  const data = await res.json()
+  return data.map(normalizeNews)
+}
+
+function normalizeNews(item) {
+  return { ...item, text: item.content || item.text || '', content: undefined }
+}
+
+export async function fetchLiveNews() {
+  const res = await fetch(`${BASE_URL}/api/v1/news/live`)
+  if (!res.ok) throw new Error('Failed to fetch live news')
+  const data = await res.json()
+  return data.map(normalizeNews)
 }
 
 function extFromMime(mime) {

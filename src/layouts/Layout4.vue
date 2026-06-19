@@ -35,7 +35,8 @@ const liked = ref(false)
           <h3 class="text-lg font-bold mb-1 text-center anim-fade anim-delay-3">{{ news.title }}</h3>
           <Tag value="Эксперт" severity="info" rounded class="anim-fade anim-delay-4" />
           <Skeleton v-if="!news.quote" width="80%" height="12px" class="mt-2" />
-          <small v-if="news.source" class="mt-2 text-color-secondary">{{ news.source }}</small>
+          <a v-if="news.source && news.url" :href="news.url" target="_blank" rel="noopener noreferrer" class="no-underline text-color-secondary"><small class="mt-2">{{ news.source }}</small></a>
+<small v-else-if="news.source" class="mt-2 text-color-secondary">{{ news.source }}</small>
         </div>
       </div>
     </template>
